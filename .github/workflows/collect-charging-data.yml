@@ -29,7 +29,8 @@ env:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # The EVSE status pages take ~28 min; leave room for rate-limit waits (OCPDB 429s).
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
